@@ -4,6 +4,12 @@ import { motion, useReducedMotion } from "framer-motion"
 // Color is intentionally theme-aware: a quiet ink tone in light mode,
 // a glowing indigo/violet tone in dark mode (via the --primary token)
 // instead of a flat white-on-black inversion.
+//
+// The whole group fades in once, together, as a single quick transition —
+// no per-line drawing animation and no stagger. An earlier version had
+// each of 60 paths independently animate pathLength/opacity on its own
+// staggered delay (up to ~3s to fully settle), which reads as scattered,
+// unsettled motion on load rather than a clean entrance.
 export function FloatingPaths({ position }: { position: number }) {
   const reduceMotion = useReducedMotion()
 
@@ -17,45 +23,40 @@ export function FloatingPaths({ position }: { position: number }) {
     width: 0.5 + i * 0.03,
   }))
 
+  const svg = (
+    <svg
+      className="h-full w-full text-foreground/90 dark:text-primary"
+      viewBox="0 0 696 316"
+      fill="none"
+      aria-hidden="true"
+    >
+      <title>Decorative flowing paths</title>
+      {paths.map((path) => (
+        <path
+          key={path.id}
+          d={path.d}
+          stroke="currentColor"
+          strokeWidth={path.width}
+          strokeOpacity={0.08 + path.id * 0.02}
+        />
+      ))}
+    </svg>
+  )
+
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      <svg
-        className="h-full w-full text-foreground/90 dark:text-primary"
-        viewBox="0 0 696 316"
-        fill="none"
-        aria-hidden="true"
-      >
-        <title>Decorative flowing paths</title>
-        {paths.map((path) =>
-          reduceMotion ? (
-            <path
-              key={path.id}
-              d={path.d}
-              stroke="currentColor"
-              strokeWidth={path.width}
-              strokeOpacity={0.08 + path.id * 0.02}
-            />
-          ) : (
-            // Draws in once on load, then holds still — no perpetual
-            // looping (an earlier version pulsed opacity and swept the
-            // dash offset forever, which read as the page "refreshing").
-            <motion.path
-              key={path.id}
-              d={path.d}
-              stroke="currentColor"
-              strokeWidth={path.width}
-              strokeOpacity={0.08 + path.id * 0.02}
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 1 }}
-              transition={{
-                duration: 1.8 + (path.id % 10) * 0.12,
-                delay: path.id * 0.015,
-                ease: "easeOut",
-              }}
-            />
-          )
-        )}
-      </svg>
+      {reduceMotion ? (
+        svg
+      ) : (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="h-full w-full"
+        >
+          {svg}
+        </motion.div>
+      )}
     </div>
   )
 }
