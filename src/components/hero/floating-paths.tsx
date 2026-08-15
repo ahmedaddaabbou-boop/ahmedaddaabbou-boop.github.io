@@ -36,22 +36,21 @@ export function FloatingPaths({ position }: { position: number }) {
               strokeOpacity={0.08 + path.id * 0.02}
             />
           ) : (
+            // Draws in once on load, then holds still — no perpetual
+            // looping (an earlier version pulsed opacity and swept the
+            // dash offset forever, which read as the page "refreshing").
             <motion.path
               key={path.id}
               d={path.d}
               stroke="currentColor"
               strokeWidth={path.width}
               strokeOpacity={0.08 + path.id * 0.02}
-              initial={{ pathLength: 0.3, opacity: 0.5 }}
-              animate={{
-                pathLength: 1,
-                opacity: [0.2, 0.5, 0.2],
-                pathOffset: [0, 1, 0],
-              }}
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 1 }}
               transition={{
-                duration: 22 + (path.id % 10),
-                repeat: Number.POSITIVE_INFINITY,
-                ease: "linear",
+                duration: 1.8 + (path.id % 10) * 0.12,
+                delay: path.id * 0.015,
+                ease: "easeOut",
               }}
             />
           )
