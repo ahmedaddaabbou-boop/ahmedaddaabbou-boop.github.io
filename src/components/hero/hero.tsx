@@ -60,7 +60,7 @@ export function Hero() {
                     stiffness: 150,
                     damping: 22,
                   }}
-                  className="inline-block bg-gradient-to-b from-foreground to-foreground/70 bg-clip-text text-transparent"
+                  className="inline-block text-foreground"
                 >
                   {letter}
                 </motion.span>
