@@ -14,7 +14,7 @@ export const profile = {
 } as const
 
 export const heroStats = [
-  { value: "4", label: "Published analyses" },
+  { value: "5", label: "Published analyses" },
   { value: "2", label: "Research publications" },
   { value: "3", label: "Degrees earned / in progress" },
 ] as const
@@ -92,6 +92,19 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "hr-attrition-powerbi-analysis",
+    title: "HR Attrition Analysis — Power BI Dashboard",
+    subtitle: "Power BI, Power Query, DAX",
+    repo: "https://github.com/ahmedaddaabbou-boop/hr-attrition-powerbi-analysis",
+    stat: "233 dismissals",
+    tags: ["Power BI", "Power Query", "DAX"],
+    bullets: [
+      "Cleaned and modelled 2017–2018 employee dismissal records in Power Query (header promotion, type conversion, custom date columns) into a DAX-driven data model for HR analytics.",
+      "Built a multi-page interactive Power BI dashboard covering 233 dismissals: trend over time, a 10-category reason breakdown, and an employer- vs employee-initiated split (61 vs 172), with slicers across year, tenure, department, category and role for drill-down.",
+      "Extended the analysis into a forecasting write-up applying Power BI's built-in trend forecasting methods to the same dataset.",
+    ],
+  },
   {
     slug: "fitly-churn-analysis",
     title: "Subscriber Churn Analysis — Fit.ly",

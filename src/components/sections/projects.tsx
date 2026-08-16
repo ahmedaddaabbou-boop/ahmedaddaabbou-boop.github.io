@@ -13,7 +13,7 @@ export function Projects() {
         <SectionHeading
           index="03"
           title="Projects"
-          lede="Four end-to-end analyses, each with a verified, runnable repo on GitHub."
+          lede="Five end-to-end analyses, each with a verified, runnable repo on GitHub."
         />
 
         <div className="grid gap-6 lg:grid-cols-2">
